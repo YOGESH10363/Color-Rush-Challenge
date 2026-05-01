@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Rush Challenge</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="scene-glow glow-a"></div>
+      <div class="scene-glow glow-b"></div>
+      <div class="scene-grid"></div>
+
+      <main class="phone-frame">
+        <div class="phone-chrome" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <section class="screen screen-active home-screen" data-screen="home">
+          <div class="screen-top">
+            <span class="tiny-kicker">Arcade Sprint</span>
+            <button
+              class="sound-toggle"
+              data-action="toggle-sound"
+              aria-label="Toggle sound"
+            >
+              <span class="sound-icon">SFX</span>
+              <span data-sound-label>Audio On</span>
+            </button>
+          </div>
+
+          <div class="hero-block">
+            <p class="hero-greeting">HI, PLAYER!</p>
+            <h1>Ready to own the next rush?</h1>
+            <p class="subtitle">
+              Tap the matching color, survive the speed climb, and keep your
+              best score saved offline.
+            </p>
+          </div>
+
+          <div class="panel stage-panel">
+            <div class="stage-card stage-card-back"></div>
+            <div class="stage-card stage-card-mid"></div>
+
+            <div class="stage-card stage-card-front">
+              <p class="label">Best Run</p>
+              <p class="stage-score" data-home-high-score>0</p>
+              <p class="stage-copy">Fast fingers rule the board.</p>
+            </div>
+
+            <div class="floating-colors" aria-hidden="true">
+              <span class="float-pill float-mint"></span>
+              <span class="float-pill float-gold"></span>
+              <span class="float-pill float-red"></span>
+            </div>
+          </div>
+
+          <div class="panel cta-panel">
+            <div>
+              <p class="label">Start Game</p>
+              <p class="helper-text">
+                Correct tap only. One mistake means game over.
+              </p>
+            </div>
+
+            <button class="arcade-button play-button" data-action="start">
+              <span>Play</span>
+              <span class="button-icon">GO</span>
+            </button>
+          </div>
+
+          <div class="home-grid">
+            <article class="mini-panel">
+              <p class="label">GameManager</p>
+              <div class="logic-list">
+                <span>startGame()</span>
+                <span>generateColor()</span>
+                <span>checkInput()</span>
+                <span>updateScore()</span>
+                <span>increaseDifficulty()</span>
+                <span>endGame()</span>
+              </div>
+            </article>
+
+            <article class="mini-panel">
+              <p class="label">Settings</p>
+              <p class="helper-text">
+                High score stays local and sound remains optional.
+              </p>
+              <div class="state-pill">
+                <span class="state-dot"></span>
+                <span data-home-sound-state>Audio On</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="screen game-screen" data-screen="game" hidden>
+          <div class="screen-top compact-top">
+            <div>
+              <span class="tiny-kicker">Color Rush</span>
+              <h2 class="screen-heading">Game Screen</h2>
+            </div>
+
+            <div class="best-chip">
+              <span>Best</span>
+              <strong data-live-high-score>0</strong>
+            </div>
+          </div>
+
+          <div class="hud-row">
+            <article class="hud-chip">
+              <span>Score</span>
+              <strong data-score>0</strong>
+            </article>
+            <article class="hud-chip">
+              <span>Speed</span>
+              <strong data-speed>x1.00</strong>
+            </article>
+            <article class="hud-chip">
+              <span>Time</span>
+              <strong data-round-time>3.2s</strong>
+            </article>
+          </div>
+
+          <div class="panel battle-panel">
+            <div class="battle-head">
+              <div>
+                <p class="label">Target Color</p>
+                <p class="battle-callout" data-target-callout>Ready?</p>
+              </div>
+              <span class="battle-badge">Tap Fast</span>
+            </div>
+
+            <div class="target-swatch" data-target-swatch>
+              <span class="swatch-word">MATCH</span>
+              <strong class="swatch-name" data-target-label>READY?</strong>
+            </div>
+          </div>
+
+          <div class="progress-panel">
+            <div class="progress-copy">
+              <span class="label label-inline">Rush Meter</span>
+              <span class="progress-message" data-game-message>
+                Build your streak before the rush takes over.
+              </span>
+            </div>
+
+            <div class="timer-track" aria-hidden="true">
+              <div class="timer-fill" data-timer-fill></div>
+            </div>
+          </div>
+
+          <div class="choices-grid" data-choices></div>
+
+          <p class="micro-hint">
+            Tap the correct color button before the meter drains. Desktop test
+            keys: 1 to 4.
+          </p>
+        </section>
+
+        <section class="screen gameover-screen" data-screen="gameover" hidden>
+          <div class="gameover-banner">
+            <span class="tiny-kicker danger">Run Finished</span>
+            <h2 class="screen-heading">Game Over</h2>
+          </div>
+
+          <div class="panel trophy-panel">
+            <div class="medal-burst" aria-hidden="true">TOP</div>
+            <p class="label">Final Score</p>
+            <p class="result-score" data-final-score>0</p>
+            <p class="helper-text" data-result-message>
+              One wrong tap ended the streak.
+            </p>
+          </div>
+
+          <div class="result-row">
+            <article class="mini-panel stat-panel">
+              <p class="label">High Score</p>
+              <p class="value" data-gameover-high-score>0</p>
+            </article>
+
+            <article class="mini-panel stat-panel">
+              <p class="label">Status</p>
+              <p class="value small" data-best-status>Keep pushing</p>
+            </article>
+          </div>
+
+          <div class="panel share-panel">
+            <p class="label">Next Move</p>
+            <p class="helper-text">
+              Jump back in, or share the score with friends.
+            </p>
+          </div>
+
+          <div class="action-stack">
+            <button class="arcade-button retry-button" data-action="retry">
+              Play Again
+            </button>
+            <button class="arcade-button share-button" data-action="share">
+              <span data-share-label>Share Score</span>
+            </button>
+            <button class="text-button" data-action="home">Back To Home</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
